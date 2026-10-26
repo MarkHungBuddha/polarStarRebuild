@@ -19,7 +19,7 @@ import { ThemeControl } from './ThemeControl';
 import type { Screen } from './types';
 
 /** The question for `scenario`'s interaction, reopened with its confirmed answer when that answer has the same kind or is 目前無法決定. */
-function InteractiveQuestion({ scenario, answer, ...actions }: {
+export function InteractiveQuestion({ scenario, answer, ...actions }: {
   scenario: InteractiveScenario; answer?: InteractiveAnswer; onConfirm: (answer: InteractiveAnswer) => void; onBack: () => void; onReview?: () => void;
 }) {
   const { interaction } = scenario;
