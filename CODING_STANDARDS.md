@@ -19,8 +19,12 @@ Review 時逐條對照 diff。機械性規則由 `npm run check`（tsc、ESLint�
 
 ## 題庫
 
-- **題目只放在 registry 檔。** 內容依組別放在 `src/scenarios/interactive-slots-*.ts`，`src/interactiveScenarios.ts` 只負責組合；新增或改寫題目不需要改元件。registry 順序決定題庫版本和連結裡的變體編號，只能附加，不能重排。
+- **題目只放在 registry 檔。** 內容依組別放在票指定的 slot 範圍檔案，組合檔只負責組合；正式題庫（`src/scenarios/interactive-slots-*.ts`、`src/interactiveScenarios.ts`）只在切換正式入口的票修改，其他票的 diff 碰到它就要退回。新增或改寫題目不需要改元件。registry 順序決定題庫版本和連結裡的變體編號，只能附加，不能重排。
 - **代理寫的題目是草稿。** 題目文案依 [docs/content-authoring-notes.md](docs/content-authoring-notes.md)。代理起草的題目要在 `docs/interactive-content/` 寫明是 AI 草稿，逐題記下取捨條件怎麼維持相近和待決問題；專案負責人審閱前不寫成定稿，也不說經過心理測量驗證。
+
+## 介面
+
+- **新互動元件沿用手帳樣式。** 可操作的卡片、格子與按鈕要用主題 token 設定底色、文字、框線與圓角（`--paper`、`--text`、`--opt-border`、`--radius-control`），淺色與深色才會一致；新 CSS 只排版面、讓按鈕維持瀏覽器預設的灰色樣式時退回。範例是排序取捨的 `.priority-pick`（`src/priority.css`）。
 
 ## 測試
 
